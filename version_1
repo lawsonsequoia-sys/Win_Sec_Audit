@@ -1,0 +1,34 @@
+
+#generate security score
+security_score = 0 #the higher the score the less secure the configuration
+
+
+with open("C:/Users/user-name/policy-location/security_policy.inf", "r", encoding="utf-16") as policy:
+    lines = policy.readlines()
+    #strip cleans up new lines, tabs, everything except punctuation and characters
+    lines= [line.strip() for line in lines]
+    
+
+print(lines) #testing
+
+#Check Minimum Password Age
+for line in lines:
+    if line.startswith("MinimumPasswordAge"):
+        policy, value = line.split("=") #store 2 list values of split
+        value_age = int(value.strip()) #convert string to int
+#Check Min. Password Length  
+if line.startswith("MinimumPasswordLength"):
+        policy, value = line.split("=") #store 2 list values of split
+        value_length = int(value.strip()) #convert string to int
+#Calculate Score  
+if value_age < 2:
+    security_score += 1
+     
+if value_length < 14:
+    security_score += 1
+    
+
+    
+#Print security assessment and score (based on CIS Benchmark)
+print(security_score)
+
